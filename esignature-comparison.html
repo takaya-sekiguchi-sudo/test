@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電子署名サービス 比較表｜GMOサイン vs クラウドサイン vs DocuSign</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+      background: #f4f6fb;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* ── Hero Header ── */
+    .hero {
+      background: linear-gradient(135deg, #0f2b6e 0%, #1a56db 60%, #0891b2 100%);
+      color: #fff;
+      text-align: center;
+      padding: 56px 24px 48px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 16px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: #7dd3fc; }
+    .hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 32px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #7dd3fc;
+      display: block;
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+    /* ── Main Container ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 16px 64px;
+    }
+
+    /* ── Section Label ── */
+    .section-label {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .section-label h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f2b6e;
+      margin-bottom: 6px;
+    }
+    .section-label p { font-size: 13px; color: #64748b; }
+
+    /* ── Table Wrapper ── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(15,43,110,0.12);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: #fff;
+    }
+
+    /* ── Column Headers ── */
+    thead th {
+      padding: 0;
+      vertical-align: top;
+    }
+    .col-label {
+      background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 20px 24px;
+      text-align: left;
+      width: 200px;
+    }
+    .col-service {
+      padding: 28px 24px 20px;
+      text-align: center;
+      border-left: 1px solid #e2e8f0;
+    }
+    .col-service.highlight {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border-top: 4px solid #1a56db;
+      position: relative;
+    }
+    .best-badge {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a56db;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 12px;
+      border-radius: 0 0 8px 8px;
+    }
+    .service-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 10px;
+      font-weight: 900;
+    }
+    .logo-gmo  { background: linear-gradient(135deg,#1a56db,#0891b2); color:#fff; }
+    .logo-cloud{ background: linear-gradient(135deg,#059669,#10b981); color:#fff; }
+    .logo-docu { background: linear-gradient(135deg,#f59e0b,#d97706); color:#fff; }
+    .service-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f2b6e;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .service-sub { font-size: 11px; color: #94a3b8; }
+
+    /* ── Body Rows ── */
+    tbody tr { transition: background .15s; }
+    tbody tr:hover td { background: #f8fafc; }
+    tbody tr:hover td.highlight { background: #dbeafe; }
+
+    td {
+      padding: 20px 24px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    td:first-child {
+      background: #f8fafc;
+      border-right: 2px solid #e2e8f0;
+      font-weight: 700;
+      font-size: 13px;
+      color: #334155;
+      width: 200px;
+    }
+    td.highlight {
+      background: #eff6ff;
+      border-left: 2px solid #bfdbfe;
+    }
+    td + td { border-left: 1px solid #f1f5f9; }
+
+    /* Category label in first column */
+    .category-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .cat-label { display: block; font-size: 13px; font-weight: 700; color: #334155; }
+    .cat-sub   { display: block; font-size: 11px; font-weight: 400; color: #94a3b8; margin-top: 2px; }
+
+    /* Cell content styles */
+    .cell-title {
+      font-weight: 700;
+      color: #0f2b6e;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .cell-body { color: #475569; font-size: 12px; line-height: 1.65; }
+    .cell-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1a56db;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .cell-price-sub { font-size: 11px; color: #64748b; }
+
+    /* Tags / Pills */
+    .tag {
+      display: inline-block;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin: 2px 2px 2px 0;
+    }
+    .tag-green  { background: #dcfce7; color: #15803d; }
+    .tag-blue   { background: #dbeafe; color: #1d4ed8; }
+    .tag-orange { background: #ffedd5; color: #c2410c; }
+    .tag-gray   { background: #f1f5f9; color: #475569; }
+    .tag-red    { background: #fee2e2; color: #b91c1c; }
+
+    /* Stars */
+    .stars { color: #f59e0b; font-size: 15px; letter-spacing: 1px; }
+    .stars-gray { color: #cbd5e1; font-size: 15px; letter-spacing: 1px; }
+
+    /* Check / Cross */
+    .check { color: #16a34a; font-size: 17px; font-weight: 900; }
+    .cross  { color: #dc2626; font-size: 17px; }
+    .semi   { color: #d97706; font-size: 17px; }
+
+    /* ── Section Row (category separator) ── */
+    .section-row td {
+      background: #0f2b6e !important;
+      color: #93c5fd !important;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 24px;
+      border: none;
+    }
+
+    /* ── Summary Cards ── */
+    .summary {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .summary-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(15,43,110,0.08);
+      border-top: 4px solid transparent;
+    }
+    .summary-card.card-gmo   { border-color: #1a56db; }
+    .summary-card.card-cloud { border-color: #059669; }
+    .summary-card.card-docu  { border-color: #f59e0b; }
+    .summary-card h3 { font-size: 15px; font-weight: 800; color: #0f2b6e; margin-bottom: 12px; }
+    .summary-card ul { list-style: none; padding: 0; }
+    .summary-card ul li {
+      font-size: 12px;
+      color: #475569;
+      padding: 5px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .summary-card ul li:last-child { border: none; }
+    .li-icon { flex-shrink: 0; }
+
+    /* ── CTA Banner ── */
+    .cta {
+      margin-top: 48px;
+      background: linear-gradient(135deg,#0f2b6e,#1a56db);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      color: #fff;
+    }
+    .cta h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .cta p  { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+    .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 28px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .btn:hover { opacity: .88; }
+    .btn-primary { background: #fff; color: #1a56db; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">Sales Document 2026</div>
+  <h1>電子署名サービス <span>徹底比較</span></h1>
+  <p>GMOサイン・クラウドサイン・DocuSign を主要6項目で比較</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">6</span>
+      <span class="stat-label">比較項目</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">サービス</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2026</span>
+      <span class="stat-label">最新情報</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="container">
+
+  <div class="section-label">
+    <h2>サービス比較表</h2>
+    <p>料金・機能・サポートを客観的に評価しました</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-label">比較項目</th>
+          <th class="col-service highlight" style="position:relative">
+            <div class="best-badge">★ おすすめ</div>
+            <div class="service-logo logo-gmo">G</div>
+            <span class="service-name">GMOサイン</span>
+            <span class="service-sub">GMOインターネットグループ</span>
+          </th>
+          <th class="col-service">
+            <div class="service-logo logo-cloud">C</div>
+            <span class="service-name">クラウドサイン</span>
+            <span class="service-sub">弁護士ドットコム株式会社</span>
+          </th>
+          <th class="col-service">
+            <div class="service-logo logo-docu">D</div>
+            <span class="service-name">DocuSign</span>
+            <span class="service-sub">DocuSign Inc.（米国）</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- 料金プラン -->
+        <tr class="section-row"><td colspan="4">💰 料金プラン</td></tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#dbeafe">💰</div>
+            <span class="cat-label">初期費用</span>
+          </td>
+          <td class="highlight">
+            <span class="cell-price">無料</span>
+            <span class="cell-price-sub">導入コスト¥0</span>
+          </td>
+          <td>
+            <span class="cell-price" style="color:#059669">無料</span>
+            <span class="cell-price-sub">導入コスト¥0</span>
+          </td>
+          <td>
+            <span class="cell-price" style="color:#d97706">要問合せ</span>
+            <span class="cell-price-sub">エンタープライズは個別見積</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#dbeafe">📋</div>
+            <span class="cat-label">月額費用</span>
+            <span class="cat-sub">スタンダードプラン</span>
+          </td>
+          <td class="highlight">
+            <div class="cell-title">¥9,680〜／月</div>
+            <div class="cell-body">
+              無料プランあり（月5件まで）<br>
+              送信数無制限プランも選択可
+            </div>
+            <span class="tag tag-green">無料プランあり</span>
+          </td>
+          <td>
+            <div class="cell-title">¥10,000〜／月</div>
+            <div class="cell-body">
+              Lightプランは¥10,000<br>
+              Corporateは¥30,000〜
+            </div>
+            <span class="tag tag-gray">要件次第</span>
+          </td>
+          <td>
+            <div class="cell-title">約¥3,000〜／ユーザー月</div>
+            <div class="cell-body">
+              Personal〜Businessプロ等<br>
+              為替変動の影響あり（USD建て）
+            </div>
+            <span class="tag tag-orange">外貨建て</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#dbeafe">📨</div>
+            <span class="cat-label">送信単価</span>
+          </td>
+          <td class="highlight">
+            <div class="cell-title">¥110〜／件</div>
+            <div class="cell-body">
+              電子署名：¥110、実印相当：¥330<br>
+              <strong>業界最安水準</strong>
+            </div>
+            <span class="tag tag-blue">業界最安水準</span>
+          </td>
+          <td>
+            <div class="cell-title">¥200〜／件</div>
+            <div class="cell-body">
+              プランにより変動<br>
+              大量送信は割引交渉可
+            </div>
+          </td>
+          <td>
+            <div class="cell-title">¥300〜／件</div>
+            <div class="cell-body">
+              エンベロープ単位課金<br>
+              プランで上限設定あり
+            </div>
+            <span class="tag tag-orange">割高</span>
+          </td>
+        </tr>
+
+        <!-- 電子署名の法的効力 -->
+        <tr class="section-row"><td colspan="4">⚖️ 電子署名の法的効力</td></tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#dcfce7">⚖️</div>
+            <span class="cat-label">電子署名法への</span>
+            <span class="cat-sub">対応</span>
+          </td>
+          <td class="highlight">
+            <span class="check">✓</span> 電子署名法対応<br>
+            <div class="cell-body">立会人型・当事者型の両方対応</div>
+            <span class="tag tag-green">当事者型あり</span>
+          </td>
+          <td>
+            <span class="check">✓</span> 電子署名法対応<br>
+            <div class="cell-body">主に立会人型（クラウドサイン方式）</div>
+            <span class="tag tag-gray">立会人型中心</span>
+          </td>
+          <td>
+            <span class="check">✓</span> 電子署名法対応<br>
+            <div class="cell-body">グローバル標準の電子署名規格に準拠</div>
+            <span class="tag tag-blue">eIDAS準拠</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#dcfce7">🏛️</div>
+            <span class="cat-label">行政・官公庁</span>
+            <span class="cat-sub">への対応</span>
+          </td>
+          <td class="highlight">
+            <span class="check">✓</span> 対応<br>
+            <div class="cell-body">電子入札・行政手続き対応実績多数</div>
+          </td>
+          <td>
+            <span class="check">✓</span> 対応<br>
+            <div class="cell-body">弁護士ドットコム監修で法的信頼性高</div>
+          </td>
+          <td>
+            <span class="semi">△</span> 限定的<br>
+            <div class="cell-body">日本の行政手続きへの特化サポートは少</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#dcfce7">🌏</div>
+            <span class="cat-label">国際対応</span>
+          </td>
+          <td class="highlight">
+            <span class="semi">△</span> 国内中心<br>
+            <div class="cell-body">海外署名者への送信は可能</div>
+          </td>
+          <td>
+            <span class="semi">△</span> 国内中心<br>
+            <div class="cell-body">日本法準拠に特化</div>
+          </td>
+          <td>
+            <span class="check">✓</span> グローバル対応<br>
+            <div class="cell-body">180カ国以上、多言語・多法域に対応</div>
+            <span class="tag tag-blue">グローバル最強</span>
+          </td>
+        </tr>
+
+        <!-- 使いやすさ -->
+        <tr class="section-row"><td colspan="4">✨ 使いやすさ</td></tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fef3c7">🖥️</div>
+            <span class="cat-label">UI・操作性</span>
+          </td>
+          <td class="highlight">
+            <div class="stars">★★★★★</div>
+            <div class="cell-body">直感的なUI、日本語完全対応<br>テンプレートが豊富で初心者でも安心</div>
+          </td>
+          <td>
+            <div class="stars">★★★★</div>
+            <div class="stars-gray">★</div>
+            <div class="cell-body">シンプルで使いやすいが、機能が多くなると複雑化</div>
+          </td>
+          <td>
+            <div class="stars">★★★</div>
+            <div class="stars-gray">★★</div>
+            <div class="cell-body">英語UIが基本、日本語対応は部分的<br>高機能ゆえ学習コスト高め</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fef3c7">📱</div>
+            <span class="cat-label">モバイル対応</span>
+          </td>
+          <td class="highlight">
+            <span class="check">✓</span> iOS / Android対応<br>
+            <div class="cell-body">アプリ提供あり、スマホからも署名可能</div>
+          </td>
+          <td>
+            <span class="check">✓</span> iOS / Android対応<br>
+            <div class="cell-body">専用アプリあり</div>
+          </td>
+          <td>
+            <span class="check">✓</span> iOS / Android対応<br>
+            <div class="cell-body">モバイルアプリ充実</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fef3c7">⏱️</div>
+            <span class="cat-label">導入までの</span>
+            <span class="cat-sub">スピード</span>
+          </td>
+          <td class="highlight">
+            <div class="cell-title">最短即日〜翌営業日</div>
+            <div class="cell-body">アカウント作成後すぐに利用開始可能</div>
+            <span class="tag tag-green">最速</span>
+          </td>
+          <td>
+            <div class="cell-title">最短即日</div>
+            <div class="cell-body">無料トライアルから本導入まで迅速</div>
+          </td>
+          <td>
+            <div class="cell-title">数日〜数週間</div>
+            <div class="cell-body">エンタープライズ向けは初期設定に時間を要する</div>
+            <span class="tag tag-orange">やや時間かかる</span>
+          </td>
+        </tr>
+
+        <!-- サポート体制 -->
+        <tr class="section-row"><td colspan="4">🎧 サポート体制</td></tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fce7f3">🎧</div>
+            <span class="cat-label">サポート方法</span>
+          </td>
+          <td class="highlight">
+            <span class="tag tag-green">電話</span>
+            <span class="tag tag-green">メール</span>
+            <span class="tag tag-green">チャット</span>
+            <div class="cell-body" style="margin-top:6px">専任担当者によるオンボーディング支援あり</div>
+          </td>
+          <td>
+            <span class="tag tag-gray">メール</span>
+            <span class="tag tag-gray">チャット</span>
+            <div class="cell-body" style="margin-top:6px">電話サポートは上位プランのみ</div>
+          </td>
+          <td>
+            <span class="tag tag-gray">メール</span>
+            <span class="tag tag-gray">チャット</span>
+            <span class="tag tag-orange">電話（英語）</span>
+            <div class="cell-body" style="margin-top:6px">日本語サポートは有償プランのみ</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fce7f3">🕐</div>
+            <span class="cat-label">対応時間</span>
+          </td>
+          <td class="highlight">
+            <div class="cell-title">平日 9:00〜18:00</div>
+            <div class="cell-body">緊急時の問い合わせ窓口あり</div>
+          </td>
+          <td>
+            <div class="cell-title">平日 10:00〜18:00</div>
+            <div class="cell-body">ヘルプページが充実</div>
+          </td>
+          <td>
+            <div class="cell-title">24時間（英語）</div>
+            <div class="cell-body">日本語は平日のみ、応答に時間を要することあり</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fce7f3">🗾</div>
+            <span class="cat-label">日本語対応</span>
+          </td>
+          <td class="highlight">
+            <span class="check">✓</span> 完全日本語対応<br>
+            <div class="cell-body">国内スタッフが対応、細かいニュアンスも通じる</div>
+          </td>
+          <td>
+            <span class="check">✓</span> 完全日本語対応<br>
+            <div class="cell-body">弁護士監修の法的観点からのサポートも可</div>
+          </td>
+          <td>
+            <span class="semi">△</span> 部分対応<br>
+            <div class="cell-body">プランによっては英語対応のみ</div>
+          </td>
+        </tr>
+
+        <!-- API連携 -->
+        <tr class="section-row"><td colspan="4">🔌 API連携</td></tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#ede9fe">🔌</div>
+            <span class="cat-label">API提供</span>
+          </td>
+          <td class="highlight">
+            <span class="check">✓</span> REST API提供<br>
+            <div class="cell-body">全プランで利用可能、Webhookにも対応</div>
+            <span class="tag tag-green">全プラン対応</span>
+          </td>
+          <td>
+            <span class="check">✓</span> REST API提供<br>
+            <div class="cell-body">Corporateプラン以上で利用可能</div>
+            <span class="tag tag-gray">上位プランのみ</span>
+          </td>
+          <td>
+            <span class="check">✓</span> REST API提供<br>
+            <div class="cell-body">eSignature API、Click API等、豊富なAPI群</div>
+            <span class="tag tag-blue">API機能最多</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#ede9fe">🔗</div>
+            <span class="cat-label">外部サービス</span>
+            <span class="cat-sub">連携</span>
+          </td>
+          <td class="highlight">
+            <div class="cell-body">
+              Salesforce・kintone・freee・<br>
+              マネーフォワード・Slack 等と連携
+            </div>
+            <span class="tag tag-green">国内SaaS連携充実</span>
+          </td>
+          <td>
+            <div class="cell-body">
+              Slack・Chatwork・kintone等<br>
+              国内ツールとの連携に強み
+            </div>
+          </td>
+          <td>
+            <div class="cell-body">
+              Salesforce・Microsoft 365・<br>
+              Google Workspace等、グローバルSaaS連携豊富
+            </div>
+            <span class="tag tag-blue">グローバルSaaS</span>
+          </td>
+        </tr>
+
+        <!-- セキュリティ -->
+        <tr class="section-row"><td colspan="4">🔒 セキュリティ</td></tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fee2e2">🔒</div>
+            <span class="cat-label">認証・暗号化</span>
+          </td>
+          <td class="highlight">
+            <div class="cell-body">
+              SSL/TLS暗号化、二要素認証、<br>
+              IPアドレス制限、アクセスログ管理
+            </div>
+            <span class="tag tag-green">2FA対応</span>
+          </td>
+          <td>
+            <div class="cell-body">
+              SSL/TLS暗号化、二要素認証対応<br>
+              アクセス制限機能あり
+            </div>
+            <span class="tag tag-green">2FA対応</span>
+          </td>
+          <td>
+            <div class="cell-body">
+              AES-256暗号化、FIPS 140-2対応<br>
+              高度な監査証跡・フォレンジック機能
+            </div>
+            <span class="tag tag-blue">エンタープライズ級</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fee2e2">🏅</div>
+            <span class="cat-label">認証・規格</span>
+          </td>
+          <td class="highlight">
+            <span class="tag tag-green">ISO27001</span>
+            <span class="tag tag-green">Pマーク</span>
+            <span class="tag tag-green">ISMS</span>
+            <div class="cell-body" style="margin-top:6px">国内基準の認証を完備</div>
+          </td>
+          <td>
+            <span class="tag tag-green">ISO27001</span>
+            <span class="tag tag-green">Pマーク</span>
+            <div class="cell-body" style="margin-top:6px">法的観点も含めた信頼性の高さ</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">ISO27001</span>
+            <span class="tag tag-blue">SOC 2 Type II</span>
+            <span class="tag tag-blue">FedRAMP</span>
+            <div class="cell-body" style="margin-top:6px">米国政府機関も利用するグローバル基準</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fee2e2">🗄️</div>
+            <span class="cat-label">データ保存</span>
+            <span class="cat-sub">場所</span>
+          </td>
+          <td class="highlight">
+            <span class="check">✓</span> 国内データセンター<br>
+            <div class="cell-body">日本国内でのデータ保管を保証</div>
+            <span class="tag tag-green">国内完結</span>
+          </td>
+          <td>
+            <span class="check">✓</span> 国内データセンター<br>
+            <div class="cell-body">AWS東京リージョン利用</div>
+            <span class="tag tag-green">国内完結</span>
+          </td>
+          <td>
+            <span class="semi">△</span> 海外サーバー含む<br>
+            <div class="cell-body">主にAWS米国・EU。日本リージョン選択可のプランあり</div>
+            <span class="tag tag-orange">要確認</span>
+          </td>
+        </tr>
+
+        <!-- 総合評価 -->
+        <tr class="section-row"><td colspan="4">🏆 総合評価</td></tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fef9c3">🏆</div>
+            <span class="cat-label">こんな企業に</span>
+            <span class="cat-sub">おすすめ</span>
+          </td>
+          <td class="highlight">
+            <div class="cell-title">コストを抑えたい国内企業</div>
+            <div class="cell-body">
+              ・中小〜大企業まで幅広く対応<br>
+              ・日本語サポートを重視<br>
+              ・国内SaaSとの連携を優先したい
+            </div>
+          </td>
+          <td>
+            <div class="cell-title">法的信頼性を最重視する企業</div>
+            <div class="cell-body">
+              ・法務部門が主導するプロジェクト<br>
+              ・弁護士ドットコムの信頼ブランドが必要<br>
+              ・契約書管理に特化したい
+            </div>
+          </td>
+          <td>
+            <div class="cell-title">グローバル展開する大企業</div>
+            <div class="cell-body">
+              ・海外拠点との契約が多い<br>
+              ・グローバルSaaS連携が必須<br>
+              ・高度なセキュリティが必要
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="category-icon" style="background:#fef9c3">⭐</div>
+            <span class="cat-label">総合評価</span>
+          </td>
+          <td class="highlight">
+            <div class="stars" style="font-size:20px">★★★★★</div>
+            <div class="cell-body">コスパ・使いやすさ・国内サポートの三拍子揃ったベストバランス</div>
+          </td>
+          <td>
+            <div class="stars" style="font-size:20px">★★★★</div>
+            <div class="stars-gray" style="font-size:20px">★</div>
+            <div class="cell-body">法的信頼性と使いやすさのバランスが良い</div>
+          </td>
+          <td>
+            <div class="stars" style="font-size:20px">★★★★</div>
+            <div class="stars-gray" style="font-size:20px">★</div>
+            <div class="cell-body">グローバル機能は最高水準だがコストと日本語対応が課題</div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary">
+    <div class="summary-card card-gmo">
+      <h3>🔵 GMOサイン の強み</h3>
+      <ul>
+        <li><span class="li-icon">💰</span>業界最安水準の送信単価（¥110〜）</li>
+        <li><span class="li-icon">🇯🇵</span>完全日本語サポート・国内データ保管</li>
+        <li><span class="li-icon">✍️</span>立会人型・当事者型の両署名方式に対応</li>
+        <li><span class="li-icon">🔌</span>全プランでAPI利用可能</li>
+        <li><span class="li-icon">🚀</span>無料プランで最短即日スタート</li>
+      </ul>
+    </div>
+    <div class="summary-card card-cloud">
+      <h3>🟢 クラウドサイン の強み</h3>
+      <ul>
+        <li><span class="li-icon">⚖️</span>弁護士ドットコム監修の法的信頼性</li>
+        <li><span class="li-icon">🎯</span>シンプルで直感的な操作性</li>
+        <li><span class="li-icon">🇯🇵</span>国内法制度への深い対応</li>
+        <li><span class="li-icon">🔒</span>国内データセンター保管</li>
+        <li><span class="li-icon">📈</span>導入企業数No.1（国内）</li>
+      </ul>
+    </div>
+    <div class="summary-card card-docu">
+      <h3>🟡 DocuSign の強み</h3>
+      <ul>
+        <li><span class="li-icon">🌏</span>180カ国以上のグローバル対応</li>
+        <li><span class="li-icon">🔐</span>最高水準のセキュリティ認証</li>
+        <li><span class="li-icon">🔌</span>豊富なAPI・グローバルSaaS連携</li>
+        <li><span class="li-icon">⚖️</span>eIDAS等、国際規格への準拠</li>
+        <li><span class="li-icon">🏢</span>大企業・官公庁の実績多数（米国）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>GMOサインで、契約業務を今すぐ効率化</h2>
+    <p>月5件まで無料。クレジットカード不要・最短即日でご利用いただけます。</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-primary">無料でお試しはこちら</a>
+      <a href="#" class="btn btn-outline">資料請求・お問い合わせ</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>※ 本資料の情報は 2026年5月時点のものです。最新の料金・仕様は各サービスの公式サイトをご確認ください。</p>
+  <p style="margin-top:6px">© 2026 GMOサイン 営業資料</p>
+</footer>
+
+</body>
+</html>
